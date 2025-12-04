@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Previsão do Tempo</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="light">
+
+<header class="top-bar">
+    <div class="logo">
+        <img src="https://img.icons8.com/?size=100&id=59860&format=png&color=ffffff" />
+        <h1>Previsão do Tempo</h1>
+    </div>
+
+    <button id="toggleTheme" class="theme-btn">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+</header>
+
+<section class="search-section glass">
+    <input type="text" id="cityInput" placeholder="Digite uma cidade..." />
+    <button id="searchBtn" class="btn">Buscar</button>
+    <button id="geoBtn" class="btn"><i class="fa-solid fa-location-dot"></i></button>
+</section>
+
+<section class="cards-row">
+    <div class="card glass">
+        <h3><i class="fa-solid fa-temperature-half"></i> Temperatura</h3>
+        <div class="value" id="currentTemp">--</div>
+        <p id="tempRange">Máx: -- | Mín: --</p>
+        <canvas id="tempChartSmall"></canvas>
+    </div>
+
+    <div class="card glass">
+        <h3><i class="fa-solid fa-wind"></i> Vento</h3>
+        <div class="value" id="currentWind">--</div>
+        <p id="windRange">Máx: -- | Mín: --</p>
+        <canvas id="windChartSmall"></canvas>
+    </div>
+
+    <div class="card glass">
+        <h3><i class="fa-solid fa-cloud-rain"></i> Prob. de Chuva (%)</h3>
+        <div class="value" id="rainProb">--</div>
+        <p id="rainRange">Máx: -- | Mín: --</p>
+    </div>
+</section>
+
+<section class="table-section glass">
+    <h2><i class="fa-solid fa-table"></i> Detalhamento das Condições do Tempo</h2>
+    <table id="weatherTable">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Condição</th>
+                <th>Temp. Min</th>
+                <th>Temp. Média</th>
+                <th>Temp. Máx</th>
+                <th>Vento</th>
+                <th>% Chuva</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+
+<section class="charts glass">
+    <div>
+        <h3>Temperatura (5 dias)</h3>
+        <canvas id="tempChart"></canvas>
+    </div>
+    
+    <div>
+        <h3>Umidade (5 dias)</h3>
+        <canvas id="humidityChart"></canvas>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
